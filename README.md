@@ -1,20 +1,20 @@
-#  Backend Template – TypeScript + Express + ESLint 9 + Prettier
+# Backend Template – TypeScript + Express + ESLint 9 + Prettier
 
 A fully configured **production-grade Node.js backend template**, featuring:
 
-* **TypeScript (strict mode)**
-* **Express.js**
-* **ESLint v9 Flat Config**
-* **Prettier**
-* **Import sorting** (`eslint-plugin-simple-import-sort`)
-* **Husky + lint-staged** (pre-commit automation)
-* **VS Code configuration**
-* **Concurrently + Nodemon** for hot reload
-* One command to **lint + fix + format**: `npm run fix:all`
+- **TypeScript (strict mode)**
+- **Express.js**
+- **ESLint v9 Flat Config**
+- **Prettier**
+- **Import sorting** (`eslint-plugin-simple-import-sort`)
+- **Husky + lint-staged** (pre-commit automation)
+- **VS Code configuration**
+- **Concurrently + Nodemon** for hot reload
+- One command to **lint + fix + format**: `npm run fix:all`
 
 ---
 
-##  Tech Stack
+## Tech Stack
 
 | Category       | Tools                                     |
 | -------------- | ----------------------------------------- |
@@ -28,48 +28,54 @@ A fully configured **production-grade Node.js backend template**, featuring:
 
 ---
 
-##  Project Structure
+## Project Structure
 
 ```
-project-root/
-  src/
-    index.ts
-  dist/
-  node_modules/
-  .husky/
-  .vscode/
-  eslint.config.mjs
-  tsconfig.json
-  .prettierrc.json
-  .prettierignore
-  package.json
-  README.md
+root/
+    src/
+        index.ts
+    dist/
+        index.js
+    node_modules/
+    .husky/
+    .vscode/
+    eslint.config.mjs
+    tsconfig.json
+    .prettierrc.json
+    .prettierignore
+    package.json
+    README.md
 ```
 
 ---
 
-##  Getting Started
+## Getting Started
 
 ### 1. Clone the repo
 
 ```
 git clone <your-repo-url> backend-app
 cd backend-app
+```
+
+```
 npm install
 ```
 
-If starting from scratch:
+##### If starting from scratch:
 
 ```
 mkdir my-backend-app
 cd my-backend-app
+```
 
+```
 npm init -y
 ```
 
 ---
 
-##  Install Dependencies
+## Install Dependencies
 
 ### Runtime
 
@@ -87,24 +93,17 @@ eslint-plugin-prettier eslint-import-resolver-typescript \
 prettier globals concurrently nodemon husky lint-staged
 ```
 
-```
-tsc --init
-```
-
 ---
 
-##  NPM Scripts
+## NPM Scripts
 
 Change the `main` and `type (optional)` in package.json
 
 ```
 {
-  "name": "production-ready-setup",
-  "version": "1.0.0",
-  "description": "",
   "main": "dist/index.js",
   "type": "module"
-}  
+}
 ```
 
 Add these scripts to `package.json`:
@@ -116,22 +115,24 @@ Add these scripts to `package.json`:
     "start": "nodemon dist/index.js",
     "watch": "tsc -w",
     "dev": "concurrently --kill-others \"npm run watch\" \"npm run start\"",
-
     "lint": "eslint \"src/**/*.ts\"",
     "fix:lint": "eslint \"src/**/*.ts\" --fix",
-
     "format": "prettier --check \"src/**/*.ts\"",
     "fix:format": "prettier --write \"src/**/*.ts\"",
-
-    "fix:all": "npm run fix:lint && npm run fix:format"
-  }
+    "fix:all": "npm run fix:lint && npm run fix:format",
+  },
 }
 ```
 
+## TypeScript Configuration
 
-##  TypeScript Configuration
+Run
 
-Create or Update `tsconfig.json`:
+```
+tsc --init
+```
+
+Update `tsconfig.json`:
 
 ```json
 {
@@ -162,7 +163,13 @@ Create or Update `tsconfig.json`:
 
 ## Git Ignore Setup
 
-Create `.gitignore` : 
+Create `.gitignore`:
+
+```
+touch .gitignore
+```
+
+Update `.gitignore`:
 
 ```
 node_modules/
@@ -172,11 +179,29 @@ dist/
 *.log
 ```
 
---- 
+---
 
-##  Example Express Server
+## Example Express Server
 
 Create `src/index.ts` in the project root:
+
+```
+mkdir src
+```
+
+```
+cd src
+```
+
+```
+touch index.ts
+```
+
+```
+cd ..
+```
+
+Update `src/index.ts` :
 
 ```ts
 import 'dotenv/config';
@@ -198,9 +223,15 @@ app.listen(PORT, () => {
 
 ---
 
-##  ESLint v9 Flat Config
+## ESLint v9 Flat Config
 
 Create `eslint.config.mjs` in the root directory:
+
+```
+touch eslint.config.mjs
+```
+
+Update `eslint.config.mjs` :
 
 ```js
 import path from 'node:path';
@@ -255,10 +286,8 @@ export default [
     },
     rules: {
       // ---------- Core cleanliness ----------
-      'no-console':
-        process.env.NODE_ENV === 'production' ? 'warn' : 'off',
-      'no-debugger':
-        process.env.NODE_ENV === 'production' ? 'error' : 'warn',
+      'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
+      'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'warn',
 
       // You wanted these as \"warn\"
       'no-var': 'warn',
@@ -371,14 +400,19 @@ export default [
     },
   },
 ];
-
 ```
 
 ---
 
-##  Prettier Setup
+## Prettier Setup
 
 Create `.prettierrc.json`:
+
+```
+touch .prettierrc.json
+```
+
+Update `.prettierrc.json`:
 
 ```json
 {
@@ -391,6 +425,12 @@ Create `.prettierrc.json`:
 ```
 
 Create `.prettierignore`:
+
+```
+touch .prettierignore
+```
+
+Update `.prettierignore`:
 
 ```
 dist
@@ -427,7 +467,7 @@ Update `.husky/pre-commit`:
 npx lint-staged
 ```
 
-Make it executable (mac command): 
+Make it executable (mac command):
 
 ```
 chmod +x .husky/pre-commit
@@ -457,6 +497,12 @@ npm install -D @commitlint/config-conventional @commitlint/cli
 ```
 
 Create `commitlint.config.cjs`:
+
+```
+touch commitlint.config.cjs
+```
+
+Update `commitlint.config.cjs`:
 
 ```
 /** @type {import('@commitlint/types').UserConfig} */
@@ -507,17 +553,22 @@ module.exports = {
 
 ```
 
-Run 
+Run
+
 ```
 echo "npx --no -- commitlint --edit \$1" > .husky/commit-msg
 ```
 
 ##### Now normal commit message will show errors :
+
 ❌❌❌
+
 ```
 git commit -m "A guide to setup express with ts production ready"
 ```
+
 ✅✅✅
+
 ```
 git commit -m "docs: add guide to setup express with ts production ready"
 ```
@@ -551,7 +602,22 @@ With Husky + lint-staged, your project will always maintain clean, consistent, a
 
 If you use VS Code, you can integrate ESLint + Prettier so that most fixes happen automatically while you code.
 
-Create or update `.vscode/settings.json` in the project root:
+Create `.vscode/settings.json` in the project root:
+
+```
+mkdir .vscode
+```
+```
+cd .vscode
+```
+```
+touch settings.json
+```
+```
+cd ..
+```
+
+Update `.vscode/settings.json`:
 
 ```json
 {
@@ -572,7 +638,6 @@ What this does
 
 - `codeActionsOnSave.source.fixAll.eslint` → Enables a one-click/command option to apply all ESLint fixes (including import sorting) on save when explicitly invoked.
 
-
 If you want ESLint to run automatically on every save without explicit action, you can change:
 
 ```
@@ -587,29 +652,29 @@ But using `"explicit"` avoids unexpected heavy fixes on large projects and keeps
 
 ## ✅ Final Checklist
 
-* [ ] `npm install`
-* [ ] Create `src/index.ts`
-* [ ] Create `tsconfig.json`
-* [ ] Create `eslint.config.mjs`
-* [ ] Add Prettier config
-* [ ] Add Husky + lint-staged
-* [ ] Run `npm run dev`
-* [ ] Run `npm run fix:all`
+- [ ] `npm install`
+- [ ] Create `src/index.ts`
+- [ ] Create `tsconfig.json`
+- [ ] Create `eslint.config.mjs`
+- [ ] Add Prettier config
+- [ ] Add Husky + lint-staged
+- [ ] Run `npm run dev`
+- [ ] Run `npm run fix:all`
 
 ---
 
 ### Script Usage
 
-| Task                            | Command                |
-| ------------------------------- | ---------------------- |
-| Dev mode (TS watch + Nodemon)   | `npm run dev`          |
-| Build TypeScript                | `npm run build`        |
-| Start server                    | `npm start`            |
-| ESLint check                    | `npm run lint`         |
-| ESLint fix                      | `npm run fix:lint`     |
-| Prettier check                  | `npm run format`       |
+| Task                            | Command              |
+| ------------------------------- | -------------------- |
+| Dev mode (TS watch + Nodemon)   | `npm run dev`        |
+| Build TypeScript                | `npm run build`      |
+| Start server                    | `npm start`          |
+| ESLint check                    | `npm run lint`       |
+| ESLint fix                      | `npm run fix:lint`   |
+| Prettier check                  | `npm run format`     |
 | Prettier write                  | `npm run fix:format` |
-| **Fix all (ESLint + Prettier)** | `npm run fix:all`      |
+| **Fix all (ESLint + Prettier)** | `npm run fix:all`    |
 
 ---
 
@@ -620,5 +685,3 @@ With this setup:
 - ESLint handles code quality + import sorting.
 
 - npm run fix:all can still be used to clean everything from the CLI.
-
-
